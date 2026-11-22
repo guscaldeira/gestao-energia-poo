@@ -22,8 +22,6 @@ public class UnidadeComercial extends UnidadeConsumidora {
 
     @Override
     public String toString() {
-        return "[Comercial] " + super.toString()
-                + String.format(" | Taxa de demanda: R$ %.2f | Valor da fatura: R$ %.2f",
-                        taxaDemanda, calcularValorFinal());
+        return "[Comercial] " + super.toString() + String.format(" | Taxa de demanda: R$ %.2f | Valor da fatura: R$ %.2f", taxaDemanda, calcularValorFinal());
     }
 }
