@@ -5,6 +5,7 @@ public class Main {
     private static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
+
         GerenciadorEnergia gerenciador = new GerenciadorEnergia();
         int opcao;
 
@@ -20,7 +21,6 @@ public class Main {
             System.out.print("Escolha: ");
 
             opcao = lerInt();
-
             switch (opcao) {
                 case 1:
                     cadastrarResidencial(gerenciador);
@@ -48,6 +48,7 @@ public class Main {
                     System.out.println("Opção inválida!");
             }
         } while (opcao != 0);
+            
     }
 
     private static void cadastrarResidencial(GerenciadorEnergia g) {
@@ -60,12 +61,8 @@ public class Main {
         System.out.print("Possui tarifa social? (s/n): ");
         boolean social = sc.nextLine().trim().equalsIgnoreCase("s");
 
-        try {
-            g.adicionar(new UnidadeResidencial(codigo, titular, consumo, social));
-            System.out.println("Unidade residencial cadastrada!");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Erro: " + e.getMessage());
-        }
+        g.adicionar(new UnidadeResidencial(codigo, titular, consumo, social));
+        System.out.println("Unidade residencial cadastrada!");
     }
 
     private static void cadastrarComercial(GerenciadorEnergia g) {
@@ -78,12 +75,8 @@ public class Main {
         System.out.print("Taxa de demanda (R$): ");
         double taxa = lerDouble();
 
-        try {
-            g.adicionar(new UnidadeComercial(codigo, titular, consumo, taxa));
-            System.out.println("Unidade comercial cadastrada!");
-        } catch (IllegalArgumentException e) {
-            System.out.println("Erro: " + e.getMessage());
-        }
+        g.adicionar(new UnidadeComercial(codigo, titular, consumo, taxa));
+        System.out.println("Unidade comercial cadastrada!");
     }
 
     private static void buscar(GerenciadorEnergia g) {
@@ -106,20 +99,23 @@ public class Main {
     }
 
     private static int lerInt() {
-        try {
-            return Integer.parseInt(sc.nextLine().trim());
-        } catch (NumberFormatException e) {
-            return -1;
+        String texto = sc.nextLine().trim();
+        if (texto.matches("\\d{1,9}")) {
+            return Integer.parseInt(texto);
         }
+        return -1;
     }
 
     private static double lerDouble() {
-        while (true) {
-            try {
-                return Double.parseDouble(sc.nextLine().trim().replace(",", "."));
-            } catch (NumberFormatException e) {
-                System.out.print("Valor inválido, digite um número: ");
+        for (;;) {
+            String texto = sc.nextLine().trim().replace(",", ".");
+            if (texto.matches("\\d+(\\.\\d+)?")) {
+                return Double.parseDouble(texto);
             }
+            System.out.print("Valor inválido, digite um número: ");
         }
     }
+    
 }
+
+
